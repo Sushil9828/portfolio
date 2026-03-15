@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Team Portfolio Website
 
 A dynamic, fully customizable Team Portfolio with a no-code Admin Dashboard.
@@ -82,3 +83,6 @@ portfolio/
 3. Upload photo, add achievements (one per line)
 4. Add projects with name, link, tags (e.g. C++, Python)
 5. Save
+=======
+# portfolio
+>>>>>>> 72b8acffb978036e997da4cbdf5e1c886a00241f
