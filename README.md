@@ -84,5 +84,3 @@ portfolio/
 4. Add projects with name, link, tags (e.g. C++, Python)
 5. Save
 =======
-# portfolio
->>>>>>> 72b8acffb978036e997da4cbdf5e1c886a00241f
