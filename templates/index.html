@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}{{ settings.get('hero_title', 'Our Amazing Team') }}{% endblock %}
+
+{% block body %}
+<nav class="nav">
+    <div class="nav-inner">
+        <a href="/" class="nav-logo">Team Portfolio</a>
+        <div class="nav-links">
+            <a href="#team">Team</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#timeline">Timeline</a>
+            <a href="#contact">Contact</a>
+            <a href="/admin">Admin</a>
+        </div>
+    </div>
+</nav>
+
+<header class="hero">
+    <h1>{{ settings.get('hero_title', 'Our Amazing Team') }}</h1>
+    <p>{{ settings.get('hero_subtitle', 'Building the future, one project at a time') }}</p>
+</header>
+
+<section id="team" class="team-section">
+    <h2 class="section-title">Meet the Team</h2>
+    
+    <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-tag="all">All</button>
+        {% for tag in all_tags %}
+        <button class="filter-btn" data-tag="{{ tag }}">{{ tag }}</button>
+        {% endfor %}
+    </div>
+
+    <div class="team-grid" id="teamGrid">
+        {% for member in members %}
+        <article class="member-card" data-tags="{{ member._tags or '' }}">
+            <a href="{{ url_for('profile_page', slug=member.slug) }}">
+                <img src="{{ member.photo_path or '/static/uploads/profiles/default.png' }}" 
+                     alt="{{ member.name }}" 
+                     class="member-photo"
+                     onerror="this.src='https://ui-avatars.com/api/?name={{ member.name | urlencode }}&size=400&background=2563eb&color=fff'">
+            </a>
+            <div class="member-info">
+                <h3 class="member-name">{{ member.name }}</h3>
+                <p class="member-title">{{ member.title }}</p>
+                <a href="{{ url_for('profile_page', slug=member.slug) }}" class="member-link">View Profile →</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="gallery" class="gallery-section">
+    <h2 class="section-title">Events & Teamwork</h2>
+    <div class="gallery-grid">
+        {% for item in gallery %}
+        <div class="gallery-item">
+            {% if item.media_type == 'video' %}
+            <video src="{{ item.file_path }}" controls muted loop></video>
+            {% else %}
+            <img src="{{ item.file_path or item.thumbnail_path }}" alt="{{ item.title }}">
+            {% endif %}
+            <div class="gallery-overlay">
+                <h4>{{ item.title or 'Event' }}</h4>
+                <span>{{ item.event_type }} • {{ item.event_date or 'Date' }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="timeline" class="timeline-section">
+    <h2 class="section-title">Our Journey</h2>
+    <div class="timeline">
+        {% for m in milestones %}
+        <div class="timeline-item">
+            <div class="timeline-date">{{ m.milestone_date }}</div>
+            <h3 class="timeline-title">{{ m.title }}</h3>
+            <p class="timeline-desc">{{ m.description or '' }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="contact" class="contact-section">
+    <h2 class="section-title">Hire Our Team</h2>
+    <p style="text-align:center; color:var(--text-muted); margin-bottom:2rem;">Have a project? Want to collaborate? Get in touch!</p>
+    <form class="contact-form" id="contactForm">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <input type="text" name="company" placeholder="Company (optional)">
+        <textarea name="message" placeholder="Tell us about your project..." required></textarea>
+        <button type="submit">Send Message</button>
+        <div class="success-msg" id="successMsg">Thanks! We'll get back to you soon.</div>
+        <div class="error-msg" id="errorMsg"></div>
+    </form>
+</section>
+
+<footer class="footer">
+    <p>© {{ now().year if now is defined else '2025' }} Team Portfolio. Built with passion.</p>
+</footer>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

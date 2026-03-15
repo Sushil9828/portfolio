@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ member.name }} - Portfolio{% endblock %}
+
+{% block body %}
+<nav class="nav">
+    <div class="nav-inner">
+        <a href="/" class="nav-logo">Team Portfolio</a>
+        <div class="nav-links">
+            <a href="/#team">Team</a>
+            <a href="/#gallery">Gallery</a>
+            <a href="/#contact">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<section class="profile-hero">
+    <img src="{{ member.photo_path or 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80' }}"
+         alt="{{ member.name }}"
+         class="profile-avatar"
+         onerror="this.src='https://ui-avatars.com/api/?name={{ member.name | urlencode }}&size=320&background=2563eb&color=fff'">
+    <h1 class="profile-name">{{ member.name }}</h1>
+    <p class="profile-title">{{ member.title }}</p>
+    {% if member.bio %}
+    <p class="profile-bio">{{ member.bio }}</p>
+    {% endif %}
+    <div class="profile-social">
+        {% for key, url in (member.social_links or {}).items() if url %}
+        <a href="{{ url }}" target="_blank" rel="noopener">{{ key }}</a>
+        {% endfor %}
+    </div>
+</section>
+
+{% if member.achievements %}
+<section class="profile-section">
+    <h3>Key Achievements</h3>
+    <ul>
+        {% for ach in member.achievements %}
+        <li>{{ ach }}</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+{% if member.projects %}
+<section class="profile-section profile-projects">
+    <h3>Highlighted Projects</h3>
+    {% for proj in member.projects %}
+    <div class="project-item">
+        <div>
+            {% if proj.link %}
+            <a href="{{ proj.link }}" target="_blank" rel="noopener">{{ proj.name }}</a>
+            {% else %}
+            <span>{{ proj.name }}</span>
+            {% endif %}
+            <div class="project-tags">
+                {% for tag in (proj.tags or []) %}
+                <span class="project-tag">{{ tag }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</section>
+{% endif %}
+
+<footer class="footer">
+    <p><a href="/">← Back to Team</a></p>
+</footer>
+{% endblock %}
+

@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+{% block title %}{{ member.name }} - Hacker Profile{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hacker-page {
+        min-height: 100vh;
+        background: radial-gradient(circle at top, #1f2933 0, #020617 55%, #000 100%);
+        color: #e5f4ff;
+        font-family: var(--font-mono, 'JetBrains Mono', monospace);
+        padding-top: 5rem;
+    }
+    .hacker-shell {
+        max-width: 960px;
+        margin: 3rem auto;
+        border-radius: 18px;
+        border: 1px solid #1f2933;
+        background: radial-gradient(circle at top left, #0b1120 0, #020617 55%);
+        box-shadow: 0 18px 50px rgba(0,0,0,0.75);
+        overflow: hidden;
+    }
+    .hacker-shell-header {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.6rem 1rem;
+        background: #020617;
+        border-bottom: 1px solid #1f2933;
+    }
+    .hacker-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+    }
+    .hacker-dot.red { background: #ff5f57; }
+    .hacker-dot.yellow { background: #febc2e; }
+    .hacker-dot.green { background: #28c840; }
+    .hacker-shell-title {
+        margin-left: 0.5rem;
+        font-size: 0.8rem;
+        color: #64748b;
+    }
+    .hacker-body {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr);
+        gap: 2rem;
+        padding: 1.75rem 2rem 2rem;
+    }
+    .hacker-identity {
+        display: flex;
+        gap: 1.25rem;
+        align-items: center;
+        margin-bottom: 1.25rem;
+    }
+    .hacker-avatar {
+        width: 96px;
+        height: 96px;
+        border-radius: 999px;
+        border: 2px solid #22c55e;
+        object-fit: cover;
+    }
+    .hacker-handle {
+        font-size: 0.85rem;
+        color: #6ee7b7;
+        margin-bottom: 0.15rem;
+    }
+    .hacker-name {
+        font-size: 1.6rem;
+        font-weight: 600;
+    }
+    .hacker-title {
+        font-size: 0.9rem;
+        color: #9ca3af;
+    }
+    .hacker-section-title {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: #22c55e;
+        margin-bottom: 0.5rem;
+    }
+    .hacker-bio {
+        font-size: 0.9rem;
+        color: #cbd5f5;
+        margin-bottom: 1.25rem;
+    }
+    .hacker-achievements ul {
+        list-style: none;
+        padding-left: 0;
+        font-size: 0.9rem;
+    }
+    .hacker-achievements li::before {
+        content: '$';
+        color: #22c55e;
+        margin-right: 0.5rem;
+    }
+    .hacker-projects {
+        font-size: 0.9rem;
+    }
+    .hacker-project {
+        margin-bottom: 0.85rem;
+    }
+    .hacker-project a {
+        color: #38bdf8;
+    }
+    .hacker-tags {
+        margin-top: 0.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+    .hacker-tag {
+        padding: 0.15rem 0.45rem;
+        border-radius: 999px;
+        border: 1px solid #1d4ed8;
+        font-size: 0.7rem;
+        color: #93c5fd;
+    }
+    .hacker-sidebar {
+        font-size: 0.85rem;
+        color: #9ca3af;
+    }
+    .hacker-key {
+        color: #38bdf8;
+    }
+    .hacker-social a {
+        display: inline-block;
+        margin-right: 0.5rem;
+        margin-bottom: 0.3rem;
+        color: #f97316;
+    }
+    @media (max-width: 768px) {
+        .hacker-body {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .hacker-shell {
+            margin: 2.5rem 1rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="hacker-page">
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo">Team Portfolio</a>
+            <div class="nav-links">
+                <a href="/#team">Team</a>
+                <a href="/#gallery">Gallery</a>
+                <a href="/#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hacker-shell">
+        <div class="hacker-shell-header">
+            <span class="hacker-dot red"></span>
+            <span class="hacker-dot yellow"></span>
+            <span class="hacker-dot green"></span>
+            <span class="hacker-shell-title">~/profiles/{{ member.slug }}</span>
+        </div>
+        <div class="hacker-body">
+            <div>
+                <div class="hacker-identity">
+                    <img src="{{ member.photo_path or 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80' }}"
+                         alt="{{ member.name }}"
+                         class="hacker-avatar"
+                         onerror="this.src='https://ui-avatars.com/api/?name={{ member.name | urlencode }}&size=320&background=15803d&color=fff'">
+                    <div>
+                        <div class="hacker-handle">@{{ member.slug }}</div>
+                        <div class="hacker-name">{{ member.name }}</div>
+                        <div class="hacker-title">{{ member.title }}</div>
+                    </div>
+                </div>
+
+                {% if member.bio %}
+                <div class="hacker-bio">
+                    {{ member.bio }}
+                </div>
+                {% endif %}
+
+                {% if member.achievements %}
+                <div class="hacker-achievements">
+                    <div class="hacker-section-title">exploits()</div>
+                    <ul>
+                        {% for ach in member.achievements %}
+                        <li>{{ ach }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                {% if member.projects %}
+                <div class="hacker-projects" style="margin-top:1.4rem">
+                    <div class="hacker-section-title">projects()</div>
+                    {% for proj in member.projects %}
+                    <div class="hacker-project">
+                        {% if proj.link %}
+                        <a href="{{ proj.link }}" target="_blank" rel="noopener">{{ proj.name }}</a>
+                        {% else %}
+                        <span>{{ proj.name }}</span>
+                        {% endif %}
+                        <div class="hacker-tags">
+                            {% for tag in (proj.tags or []) %}
+                            <span class="hacker-tag">{{ tag }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            <aside class="hacker-sidebar">
+                <div class="hacker-section-title">meta</div>
+                <div><span class="hacker-key">profile_url:</span> /profile/{{ member.slug }}</div>
+                <div style="margin-top:0.5rem">
+                    <span class="hacker-key">stack:</span>
+                    {% set tags = [] %}
+                    {% for p in member.projects or [] %}
+                        {% for t in p.tags or [] %}
+                            {% if t not in tags %}{% set _ = tags.append(t) %}{% endif %}
+                        {% endfor %}
+                    {% endfor %}
+                    {{ tags|join(', ') if tags else 'N/A' }}
+                </div>
+                <div style="margin-top:1rem">
+                    <div class="hacker-section-title">social</div>
+                    <div class="hacker-social">
+                        {% for key, url in (member.social_links or {}).items() if url %}
+                        <a href="{{ url }}" target="_blank" rel="noopener">{{ key }}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p><a href="/">← Back to Team</a></p>
+    </footer>
+</div>
+{% endblock %}
+

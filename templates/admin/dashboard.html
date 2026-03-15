@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <a href="/" target="_blank">View Site →</a>
+            <a href="/admin/logout">Logout</a>
+            <hr style="margin:1rem 0; border-color:var(--admin-border)">
+            <a href="#" class="admin-tab active" data-tab="members">Members</a>
+            <a href="#" class="admin-tab" data-tab="gallery">Gallery</a>
+            <a href="#" class="admin-tab" data-tab="timeline">Timeline</a>
+            <a href="#" class="admin-tab" data-tab="settings">Settings</a>
+        </aside>
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1>Admin Dashboard</h1>
+                <a href="/" target="_blank">Preview Site</a>
+            </div>
+
+            <div id="tab-members" class="admin-tab-content">
+                <div class="admin-card">
+                    <h2>Team Members</h2>
+                    <button id="btnAddMember" class="admin-form" style="margin-bottom:1rem">+ Add Member</button>
+                    <table class="admin-table" id="membersTable">
+                        <thead>
+                            <tr>
+                                <th>Photo</th>
+                                <th>Name</th>
+                                <th>Title</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="tab-gallery" class="admin-tab-content" style="display:none">
+                <div class="admin-card">
+                    <h2>Events & Gallery</h2>
+                    <div class="upload-zone" id="galleryUploadZone">
+                        <input type="file" id="galleryFile" accept="image/*,video/*">
+                        <p>Drop or click to upload photos/videos</p>
+                    </div>
+                    <div id="galleryList" style="margin-top:1.5rem; display:grid; gap:1rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));"></div>
+                </div>
+            </div>
+
+            <div id="tab-timeline" class="admin-tab-content" style="display:none">
+                <div class="admin-card">
+                    <h2>Timeline Milestones</h2>
+                    <button id="btnAddMilestone">+ Add Milestone</button>
+                    <div id="milestonesList" style="margin-top:1rem;"></div>
+                </div>
+            </div>
+
+            <div id="tab-settings" class="admin-tab-content" style="display:none">
+                <div class="admin-card">
+                    <h2>UI Customization</h2>
+                    <div class="settings-grid">
+                        <div class="settings-item">
+                            <label>Primary Color</label>
+                            <input type="color" id="setting_primary_color" value="#2563eb">
+                        </div>
+                        <div class="settings-item">
+                            <label>Secondary Color</label>
+                            <input type="color" id="setting_secondary_color" value="#1e40af">
+                        </div>
+                        <div class="settings-item">
+                            <label>Accent Color</label>
+                            <input type="color" id="setting_accent_color" value="#f59e0b">
+                        </div>
+                        <div class="settings-item">
+                            <label>Hero Title</label>
+                            <input type="text" id="setting_hero_title" placeholder="Our Amazing Team">
+                        </div>
+                        <div class="settings-item">
+                            <label>Hero Subtitle</label>
+                            <input type="text" id="setting_hero_subtitle" placeholder="Building the future...">
+                        </div>
+                        <div class="settings-item">
+                            <label>Font Family</label>
+                            <input type="text" id="setting_font_family" placeholder="DM Sans, sans-serif">
+                        </div>
+                    </div>
+                    <button id="btnSaveSettings" style="margin-top:1rem;">Save Settings</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="memberModal" class="modal-overlay" style="display:none">
+        <div class="modal">
+            <button class="modal-close" id="memberModalClose">&times;</button>
+            <h3 id="memberModalTitle">Add Member</h3>
+            <form id="memberForm" class="admin-form">
+                <input type="hidden" id="memberId">
+                <label>Slug (URL: /profile/slug)</label>
+                <input type="text" id="memberSlug" required placeholder="john-doe">
+                
+                <label>Name</label>
+                <input type="text" id="memberName" required>
+                
+                <label>Title</label>
+                <input type="text" id="memberTitle" required placeholder="Software Developer">
+                
+                <label>Profile Template (Theme)</label>
+                <select id="memberTemplate" style="margin-bottom: 1rem; padding: 0.5rem; width: 100%; border-radius: 4px; border: 1px solid #ccc;">
+                    <option value="profile.html">Default Clean Theme</option>
+                    <option value="profile_3d.html">🔥 3D Interactive (Video wala)</option>
+                </select>
+
+                <label>Photo</label>
+                <div class="upload-zone" id="profilePhotoZone" style="padding:1rem">
+                    <input type="file" id="profilePhoto" accept="image/*">
+                    <span id="profilePhotoLabel">Click to upload</span>
+                </div>
+                <input type="hidden" id="memberPhotoPath">
+                
+                <label>Bio</label>
+                <textarea id="memberBio" placeholder="Short bio..."></textarea>
+                
+                <label>Achievements (one per line)</label>
+                <textarea id="memberAchievements" placeholder="Won Hackathon 2024&#10;Published paper..."></textarea>
+                
+                <label>Projects (JSON array - use form below)</label>
+                <div id="projectsEditor">
+                    <div id="projectsList"></div>
+                    <button type="button" id="btnAddProject">+ Add Project</button>
+                </div>
+                
+                <label>Social Links (JSON)</label>
+                <input type="text" id="memberSocial" placeholder='{"github":"url","linkedin":"url"}'>
+                
+                <div style="margin-top:1rem; display:flex; gap:0.5rem">
+                    <button type="submit">Save</button>
+                    <button type="button" class="secondary" id="memberFormCancel">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="milestoneModal" class="modal-overlay" style="display:none">
+        <div class="modal">
+            <button class="modal-close" id="milestoneModalClose">&times;</button>
+            <h3>Add Milestone</h3>
+            <form id="milestoneForm" class="admin-form">
+                <input type="hidden" id="milestoneId">
+                <label>Date</label>
+                <input type="date" id="milestoneDate" required>
+                <label>Title</label>
+                <input type="text" id="milestoneTitle" required>
+                <label>Description</label>
+                <textarea id="milestoneDesc"></textarea>
+                <button type="submit">Save</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

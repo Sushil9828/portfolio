@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+{% block title %}{{ member.name }} - Creative Portfolio{% endblock %}
+
+{% block extra_css %}
+<style>
+    .creative-hero {
+        padding: 7rem 2rem 3rem;
+        background: radial-gradient(circle at top left, rgba(248, 250, 252, 0.06), transparent 60%);
+    }
+    .creative-grid {
+        max-width: 1080px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr);
+        gap: 2.5rem;
+        align-items: start;
+    }
+    .creative-card {
+        background: var(--bg-card);
+        border-radius: 24px;
+        padding: 2rem;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+    .creative-avatar-wrap {
+        position: relative;
+        width: 180px;
+        height: 180px;
+        border-radius: 32px;
+        overflow: hidden;
+        box-shadow: 0 18px 45px rgba(15,23,42,0.9);
+    }
+    .creative-avatar-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .creative-chip {
+        position: absolute;
+        bottom: 1rem;
+        left: 1rem;
+        padding: 0.25rem 0.6rem;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.85);
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #e5e7eb;
+    }
+    .creative-name {
+        font-size: 2.25rem;
+        font-weight: 700;
+        margin-top: 1rem;
+    }
+    .creative-title {
+        font-size: 1rem;
+        color: var(--text-muted);
+        margin-bottom: 1.25rem;
+    }
+    .creative-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+    .creative-badge {
+        padding: 0.25rem 0.7rem;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        font-size: 0.75rem;
+        color: var(--text-muted);
+    }
+    .creative-section-title {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--accent);
+        margin-bottom: 0.75rem;
+    }
+    .creative-bio {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+    }
+    .creative-social a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        margin-right: 0.75rem;
+        font-size: 0.85rem;
+        color: var(--primary);
+    }
+    .creative-project {
+        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        padding-bottom: 0.9rem;
+        margin-bottom: 0.9rem;
+    }
+    .creative-project:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+    .creative-project a {
+        color: var(--text-primary);
+        font-weight: 500;
+    }
+    .creative-project small {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-top: 0.25rem;
+    }
+    .creative-tag-row {
+        margin-top: 0.3rem;
+    }
+    .creative-tag {
+        display: inline-block;
+        padding: 0.2rem 0.5rem;
+        border-radius: 999px;
+        background: rgba(37, 99, 235, 0.18);
+        color: #bfdbfe;
+        font-size: 0.7rem;
+        margin-right: 0.25rem;
+        margin-bottom: 0.15rem;
+    }
+    @media (max-width: 900px) {
+        .creative-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .creative-card {
+            padding: 1.5rem;
+        }
+        .creative-hero {
+            padding: 6rem 1.25rem 3rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<nav class="nav">
+    <div class="nav-inner">
+        <a href="/" class="nav-logo">Team Portfolio</a>
+        <div class="nav-links">
+            <a href="/#team">Team</a>
+            <a href="/#gallery">Gallery</a>
+            <a href="/#contact">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<section class="creative-hero">
+    <div class="creative-grid">
+        <div class="creative-card">
+            <div style="display:flex; gap:1.75rem; align-items:flex-start; flex-wrap:wrap;">
+                <div class="creative-avatar-wrap">
+                    <img src="{{ member.photo_path or 'https://images.unsplash.com/photo-1525134479668-1bee5c7c6845?auto=format&fit=crop&w=600&q=80' }}"
+                         alt="{{ member.name }}"
+                         onerror="this.src='https://ui-avatars.com/api/?name={{ member.name | urlencode }}&size=320&background=4f46e5&color=fff'">
+                    <span class="creative-chip">Available for work</span>
+                </div>
+                <div style="flex:1; min-width:220px;">
+                    <h1 class="creative-name">{{ member.name }}</h1>
+                    <p class="creative-title">{{ member.title }}</p>
+
+                    {% if member.achievements %}
+                    <div class="creative-section-title">Highlights</div>
+                    <ul style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1.25rem;">
+                        {% for ach in member.achievements[:3] %}
+                        <li style="margin-bottom:0.25rem;">{{ ach }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+
+                    {% if member.bio %}
+                    <div class="creative-section-title">About</div>
+                    <p class="creative-bio">{{ member.bio }}</p>
+                    {% endif %}
+
+                    <div class="creative-section-title">Connect</div>
+                    <div class="creative-social">
+                        {% for key, url in (member.social_links or {}).items() if url %}
+                        <a href="{{ url }}" target="_blank" rel="noopener">
+                            <span>•</span> <span>{{ key }}</span>
+                        </a>
+                        {% endfor %}
+                        {% if (member.social_links or {})|length == 0 %}
+                        <span style="font-size:0.85rem; color:var(--text-muted);">Links coming soon.</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="creative-card">
+            <div class="creative-section-title">Selected Projects</div>
+            {% if member.projects %}
+                {% for proj in member.projects %}
+                <div class="creative-project">
+                    {% if proj.link %}
+                    <a href="{{ proj.link }}" target="_blank" rel="noopener">{{ proj.name }}</a>
+                    {% else %}
+                    <span>{{ proj.name }}</span>
+                    {% endif %}
+                    <small>
+                        {% if proj.description %}
+                            {{ proj.description }}
+                        {% else %}
+                            Portfolio project showcasing {{ (proj.tags or [])|join(', ') if proj.tags else 'core skills' }}.
+                        {% endif %}
+                    </small>
+                    <div class="creative-tag-row">
+                        {% for tag in (proj.tags or []) %}
+                        <span class="creative-tag">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p style="font-size:0.9rem; color:var(--text-muted);">Projects will be displayed here.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <p><a href="/">← Back to Team</a></p>
+</footer>
+{% endblock %}
+

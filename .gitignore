@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.env
+*.db
+
+# Uploads (user content)
+static/uploads/profiles/*
+static/uploads/gallery/*
+!static/uploads/profiles/.gitkeep
+!static/uploads/gallery/.gitkeep
